@@ -1,0 +1,5 @@
+# Old backups from before we used git. They stay only on this computer.
+backups/
+
+# Files that Visual Studio creates
+.vs/

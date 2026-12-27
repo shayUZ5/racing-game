@@ -1,0 +1,79 @@
+/* Remove default margins and scrolling so the canvas fills the screen */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none; /* no scrolling or zooming with fingers */
+}
+
+canvas {
+  display: block;
+}
+
+/* Touch buttons. The --button-... values come from js/config.js */
+.buttons {
+  position: fixed;
+  bottom: var(--button-margin);
+  display: flex;
+  gap: var(--button-gap);
+}
+
+/* safe-area-inset: the part of the screen taken by the camera or round corners */
+.buttons-left {
+  left: calc(var(--button-margin) + env(safe-area-inset-left, 0px));
+}
+
+.buttons-right {
+  right: calc(var(--button-margin) + env(safe-area-inset-right, 0px));
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--button-size);
+  height: var(--button-size);
+  border-radius: 50%;
+  background: var(--button-color);
+  color: var(--button-text-color);
+  opacity: var(--button-opacity);
+  font-family: sans-serif;
+  font-size: var(--button-font-size);
+
+  /* A long press must not select the text or open a menu */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Top left corner. Replaces the size that .button gives */
+.mute-button {
+  position: fixed;
+  top: var(--button-margin);
+  left: calc(var(--button-margin) + env(safe-area-inset-left, 0px));
+  width: var(--mute-button-size);
+  height: var(--mute-button-size);
+  font-size: var(--mute-button-font-size);
+}
+
+/* Covers the whole screen. Hidden, unless the screen is upright.
+   The --rotate-... values come from js/config.js */
+.rotate-message {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--rotate-background);
+  color: var(--rotate-color);
+  font-family: sans-serif;
+  font-size: var(--rotate-font-size);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (orientation: portrait) {
+  .rotate-message {
+    display: flex;
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover: use the whole screen, including around the camera -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Racing Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- data-action: the name of the input this button controls.
+       &#xFE0E; asks for a plain text arrow instead of an emoji. -->
+  <div class="buttons buttons-left">
+    <div class="button" data-action="left">&#9664;&#xFE0E;</div>
+    <div class="button" data-action="right">&#9654;&#xFE0E;</div>
+  </div>
+  <div class="buttons buttons-right">
+    <div class="button" data-action="brake">ברקס</div>
+    <div class="button" data-action="gas">גז</div>
+  </div>
+
+  <!-- The icon is set in js/audio.js -->
+  <div class="button mute-button"></div>
+
+  <!-- Shown only when the screen is upright (see style.css) -->
+  <div class="rotate-message">סובב את המכשיר</div>
+
+  <!-- Order matters: each file uses what the previous ones defined -->
+  <script src="js/config.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/lap.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
